@@ -56,6 +56,12 @@ def main():
     legit = test[test.label == "legit"]
     fp = legit[[bool(p) for p in ms[0].predict(prep(legit))]]
     out["E5 false positives (model)"] = {"count": len(fp), "of": len(legit), "texts": list(fp.text[:20])}
+    if __import__("pathlib").Path("models/fast.joblib").exists():  # the engine the API really uses (trained on train only)
+        H = Predictor(model_dir="models")
+        hp = [int(H.predict(x)["verdict"] != "safe") for x in test.text]
+        out["HYBRID as deployed (sus or scam counts as flagged)"] = metrics(ytest, hp)
+        hs = [int(H.predict(x)["verdict"] == "scam") for x in test.text]
+        out["HYBRID strict (only 'scam' verdict)"] = metrics(ytest, hs)
     out["rules only on test"] = metrics(ytest, rules_pred(test.text))
     Path = __import__("pathlib").Path
     Path(a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False))

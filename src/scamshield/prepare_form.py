@@ -77,6 +77,27 @@ def annotator_sheet(kept):
     return sheet
 
 
+def write_xlsx(sheet, path):
+    """Excel / Google Sheets file with dropdowns, so labels are typed the same way by everyone."""
+    from openpyxl.styles import Alignment, PatternFill
+    from openpyxl.worksheet.datavalidation import DataValidation
+    with pd.ExcelWriter(path, engine="openpyxl") as w:
+        sheet.to_excel(w, index=False, sheet_name="label")
+        ws = w.sheets["label"]
+        for col, width in zip("ABCDE", (12, 90, 12, 18, 18)):
+            ws.column_dimensions[col].width = width
+        for row in ws.iter_rows(min_row=2):
+            row[1].alignment = Alignment(wrap_text=True, vertical="top")
+            for c in row[2:]:
+                c.fill = PatternFill("solid", fgColor="FFF8DC")
+        n = len(sheet) + 1
+        for col, options in (("C", "scam,legit,unsure"), ("D", "prize,account_block,parcel_fee,wrong_transfer,fake_job,otp_theft,impersonation,other,promo"), ("E", "0,1")):
+            dv = DataValidation(type="list", formula1=f'"{options}"', allow_blank=True)
+            ws.add_data_validation(dv)
+            dv.add(f"{col}2:{col}{n}")
+        ws.freeze_panes = "C2"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("input")
@@ -100,6 +121,7 @@ def main():
     removed.to_csv(out / f"{args.source}_removed_review.csv", index=False)
     for who in ("annotator1", "annotator2"):
         annotator_sheet(kept).to_csv(out / f"{args.source}_{who}.csv", index=False, encoding="utf-8-sig")
+        write_xlsx(annotator_sheet(kept), out / f"{args.source}_{who}.xlsx")
     print(f"kept {len(kept)}, removed {len(removed)}, respondents {kept['respondent_id'].nunique()}")
     print("Now check names by hand and read the removed_review file.")
 
