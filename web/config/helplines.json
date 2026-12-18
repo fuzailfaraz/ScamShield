@@ -1,0 +1,4 @@
+{
+  "pta_sms": {"short_code": "9000", "format": "<sender number> <message>", "source": "https://complaint.pta.gov.pk/RegisterComplaint.aspx", "checked": "2026-12-17", "official_source": true},
+  "nccia": {"name": "National Cyber Crime Investigation Agency", "helpline": "1799", "source": "https://dailytimes.com.pk/1311022/govt-launches-1799-cybercrime-helpline-for-fast-complaint-response/", "checked": "2026-12-17", "official_source": false}
+}

@@ -1,0 +1,108 @@
+"""Clean a Google Form export: keep message columns only, anonymise, redact, de-duplicate."""
+import argparse
+import hashlib
+import hmac
+import re
+import secrets
+from difflib import SequenceMatcher
+from pathlib import Path
+
+import pandas as pd
+
+from .common import SCHEMA, guess_language, read_table, redact
+
+
+def get_salt(path=Path(".respondent_salt")) -> bytes:
+    if not path.exists():
+        path.write_text(secrets.token_hex(16))
+    return path.read_text().strip().encode()
+
+
+def respondent_id(key: str, salt: bytes) -> str:
+    return "R" + hmac.new(salt, key.encode(), hashlib.sha256).hexdigest()[:8]
+
+
+def is_junk(text: str) -> bool:
+    words = re.findall(r"\w+", text)
+    if len(words) < 2:
+        return True
+    letters = re.sub(r"\W", "", text.lower())
+    return len(set(letters)) < 4
+
+
+def _key(text: str) -> str:
+    return " ".join(re.sub(r"[^\w\s<>]", " ", text.lower()).split())
+
+
+def near_duplicate(key: str, seen: list, threshold=0.92) -> bool:
+    nums = re.findall(r"\d+", key)
+    return any(key == s or (nums == re.findall(r"\d+", s) and SequenceMatcher(None, key, s).ratio() >= threshold)
+               for s in seen)
+
+
+def clean(df, text_cols, source, salt, name_col=None, consent_col=None):
+    """Return (kept, removed) data frames."""
+    missing = [c for c in [*text_cols, name_col, consent_col] if c and c not in df.columns]
+    if missing:
+        raise SystemExit(f"Columns not found: {missing}. Use --list-columns.")
+    kept, removed, seen = [], [], []
+    for row_no, row in df.iterrows():
+        if consent_col and pd.isna(row[consent_col]):
+            continue
+        name = str(row[name_col]).strip().lower() if name_col and pd.notna(row[name_col]) else ""
+        rid = respondent_id(" ".join(name.split()) or f"{source}-row-{row_no}", salt)
+        for col in text_cols:
+            if pd.isna(row[col]) or not str(row[col]).strip():
+                continue
+            text = redact(" ".join(str(row[col]).split()))
+            key = _key(text)
+            reason = "junk" if is_junk(text) else "duplicate" if near_duplicate(key, seen) else None
+            if reason:
+                removed.append({"text": text, "respondent_id": rid, "reason": reason})
+                continue
+            seen.append(key)
+            rec = dict.fromkeys(SCHEMA, "")
+            rec.update(id=f"{source}-{len(kept) + 1:04d}", text=text, language=guess_language(text),
+                       source=source, is_synthetic=0, respondent_id=rid)
+            kept.append(rec)
+    return pd.DataFrame(kept, columns=SCHEMA), pd.DataFrame(removed, columns=["text", "respondent_id", "reason"])
+
+
+def annotator_sheet(kept):
+    sheet = kept[["id", "text"]].copy()
+    # stop Google Sheets or Excel from running a message as a formula
+    sheet["text"] = sheet["text"].map(lambda t: "'" + t if t.startswith(("=", "+", "-", "@")) else t)
+    for col in ("label", "scam_type", "is_hard_negative"):
+        sheet[col] = ""
+    return sheet
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("input")
+    ap.add_argument("--source", default="form1")
+    ap.add_argument("--text-cols", nargs="+")
+    ap.add_argument("--name-col", help="used only to group one person's messages, never saved")
+    ap.add_argument("--consent-col")
+    ap.add_argument("--list-columns", action="store_true")
+    ap.add_argument("--out", default="data/interim")
+    args = ap.parse_args()
+    df = read_table(args.input)
+    if args.list_columns:
+        print("\n".join(df.columns))
+        return
+    if not args.text_cols:
+        ap.error("--text-cols is required")
+    kept, removed = clean(df, args.text_cols, args.source, get_salt(), args.name_col, args.consent_col)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    kept.to_csv(out / f"{args.source}_clean.csv", index=False)
+    removed.to_csv(out / f"{args.source}_removed_review.csv", index=False)
+    for who in ("annotator1", "annotator2"):
+        annotator_sheet(kept).to_csv(out / f"{args.source}_{who}.csv", index=False, encoding="utf-8-sig")
+    print(f"kept {len(kept)}, removed {len(removed)}, respondents {kept['respondent_id'].nunique()}")
+    print("Now check names by hand and read the removed_review file.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg:#0B0B12; --ink:#F4F4FA; --mute:#A3A3B8; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14); }
+html.light { --bg:#F6F5FF; --ink:#14142B; --mute:#55556E; --card:rgba(255,255,255,.75); --line:rgba(20,20,43,.14); }
+html.large { font-size: 19px; }
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, sans-serif;
+  background-image:
+    radial-gradient(60% 40% at 10% 0%, rgba(124,92,255,.28), transparent 70%),
+    radial-gradient(50% 35% at 100% 20%, rgba(198,255,61,.10), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, rgba(255,59,92,.14), transparent 70%);
+  background-attachment: fixed;
+}
+html.light body { background-image: radial-gradient(60% 40% at 10% 0%, rgba(124,92,255,.16), transparent 70%); }
+.glass { background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.rtl { direction: rtl; font-family: "Noto Nastaliq Urdu", serif; line-height: 2.1; }
+h1,h2,h3,.head { font-family: "Space Grotesk", sans-serif; }
+button { min-height: 44px; }
+:focus-visible { outline: 3px solid #C6FF3D; outline-offset: 2px; }
+html.light :focus-visible { outline-color: #5B3FE0; }
+.reduce *, .reduce *::before, .reduce *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)} }
+@keyframes wobble { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-2.5deg)} 75%{transform:rotate(2.5deg)} }
+.anim-shake { animation: shake .6s 1; } .anim-wobble { animation: wobble .8s 2; }
+@keyframes scan { 0%{top:0} 100%{top:calc(100% - 4px)} }
+.scanline { position:absolute; left:0; right:0; height:4px; background:linear-gradient(90deg,transparent,#C6FF3D,transparent); animation: scan 0.75s ease-in-out infinite alternate; }
+.pb { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }

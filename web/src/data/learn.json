@@ -1,0 +1,100 @@
+[
+ {
+  "code": "prize",
+  "icon": "🎁",
+  "title": "Inaam / Lucky draw",
+  "flags": [
+   "Aap ne kuch bhara nahi, phir bhi inaam nikla",
+   "Inaam lene ke liye fee ya CNIC maangna",
+   "Bohat bara amount, jaldi claim"
+  ],
+  "todo": [
+   "Reply ya payment mat karo",
+   "Message ko report karo (PTA 9000)"
+  ]
+ },
+ {
+  "code": "account_block",
+  "icon": "🔒",
+  "title": "Account block",
+  "flags": [
+   "Account / SIM band hone ki dhamki",
+   "Abhi OTP, PIN ya password maangna",
+   "Ajeeb link ya number"
+  ],
+  "todo": [
+   "Bank ke official number pe khud call karo",
+   "Link pe click mat karo"
+  ]
+ },
+ {
+  "code": "parcel_fee",
+  "icon": "📦",
+  "title": "Parcel / courier fee",
+  "flags": [
+   "Parcel jo aap ne order hi nahi kiya",
+   "Chhoti 'delivery fee' aur link",
+   "Address update karne ka bahana"
+  ],
+  "todo": [
+   "Courier ki official app ya website se check karo",
+   "Link pe card details mat dalo"
+  ]
+ },
+ {
+  "code": "wrong_transfer",
+  "icon": "💸",
+  "title": "Ghalti se paise",
+  "flags": [
+   "'Ghalti se paise chale gaye, wapas bhejein'",
+   "Dhamki ya jazbati dabao",
+   "Aap ka balance khud check karne se rokna"
+  ],
+  "todo": [
+   "Pehle apna balance khud dekho",
+   "Shak ho to bank ya Easypaisa helpline pe poocho"
+  ]
+ },
+ {
+  "code": "fake_job",
+  "icon": "💼",
+  "title": "Fake job",
+  "flags": [
+   "Ghar bethe asaan kamai",
+   "Registration ya deposit fee",
+   "Sirf WhatsApp pe interview"
+  ],
+  "todo": [
+   "Job ke liye fee mat do",
+   "Company ko official website se verify karo"
+  ]
+ },
+ {
+  "code": "otp_theft",
+  "icon": "🔑",
+  "title": "OTP chori",
+  "flags": [
+   "Koi bhi OTP, PIN ya CNIC maange",
+   "'Bank staff' ban kar call ya SMS",
+   "Code bata do, warna nuqsan"
+  ],
+  "todo": [
+   "OTP kisi ko nahi, bank staff ko bhi nahi",
+   "Call kaat do aur bank ko khud call karo"
+  ]
+ },
+ {
+  "code": "impersonation",
+  "icon": "🎭",
+  "title": "Ghar wala ban kar",
+  "flags": [
+   "'Mera naya number hai'",
+   "Emergency, foran paise",
+   "Call karne se rokna"
+  ],
+  "todo": [
+   "Purane number pe call karo",
+   "Koi sawal poocho jo sirf asli banda jaanta ho"
+  ]
+ }
+]

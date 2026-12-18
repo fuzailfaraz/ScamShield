@@ -1,0 +1,10 @@
+# Private data never goes to GitHub
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+.respondent_salt
+.env
+__pycache__/
+.ipynb_checkpoints/
+models/

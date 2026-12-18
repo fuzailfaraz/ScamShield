@@ -1,0 +1,282 @@
+[
+ {
+  "id": 1,
+  "text": "Mubarak ho! Aap ka Jeeto Pakistan mein 50 lakh ka inaam nikla hai. Claim ke liye 5000 fee easypaisa karein.",
+  "label": "scam",
+  "type": "prize",
+  "why": "Asli inaam ke liye pehle paise nahi lete."
+ },
+ {
+  "id": 2,
+  "text": "Dear customer, aap ka HBL account block ho jayega. Abhi apna OTP is number pe bhejein.",
+  "label": "scam",
+  "type": "otp",
+  "why": "Bank kabhi OTP SMS pe nahi maangta."
+ },
+ {
+  "id": 3,
+  "text": "Aap ka parcel custom mein ruka hai. Delivery fee 350 yahan jama karein: http://tcs-track.xyz",
+  "label": "scam",
+  "type": "parcel",
+  "why": "Parcel ke naam pe fee aur ajeeb link, scam ki nishani."
+ },
+ {
+  "id": 4,
+  "text": "Bhai ghalti se 5000 rupay aap ke easypaisa mein chale gaye, please wapas bhej dein.",
+  "label": "scam",
+  "type": "wrong",
+  "why": "Ye purani chaal hai. Pehle apna balance khud check karo."
+ },
+ {
+  "id": 5,
+  "text": "Ghar bethe rozana 3000 kamayein! Registration fee 500 bhej kar abhi join karein.",
+  "label": "scam",
+  "type": "job",
+  "why": "Job ke liye fee maangna scam hota hai."
+ },
+ {
+  "id": 6,
+  "text": "Aap ki SIM 24 ghante mein block ho jayegi. Verify karne ke liye CNIC number reply karein.",
+  "label": "scam",
+  "type": "otp",
+  "why": "CNIC SMS pe kabhi share na karo."
+ },
+ {
+  "id": 7,
+  "text": "Congratulations! Aap ko BISP se 25000 ki imdad mili hai, link pe click karke form bharein: bit.ly/bisp-x",
+  "label": "scam",
+  "type": "prize",
+  "why": "Sarkari imdad ke naam pe short link, scam hai."
+ },
+ {
+  "id": 8,
+  "text": "Beta main ammi, mera phone kharab hai, ye mera naya number hai. Abhi 10000 bhej do urgent hai.",
+  "label": "scam",
+  "type": "impersonation",
+  "why": "Naye number se paise maangna, pehle purane number pe call karo."
+ },
+ {
+  "id": 9,
+  "text": "Your account will be suspended. Verify your PIN now at http://hbl-secure.top",
+  "label": "scam",
+  "type": "otp",
+  "why": "Bank kabhi PIN link pe nahi maangta."
+ },
+ {
+  "id": 10,
+  "text": "Aap ne lucky draw jeeta hai iPhone 15! Apna address aur CNIC bhejein.",
+  "label": "scam",
+  "type": "prize",
+  "why": "Lucky draw jo aap ne bhara hi nahi, wo scam hai."
+ },
+ {
+  "id": 11,
+  "text": "Jazzcash se 20000 ka inaam, bas apna PIN batayein aur raqam wasool karein.",
+  "label": "scam",
+  "type": "otp",
+  "why": "PIN kisi ko nahi dena, JazzCash ko bhi nahi."
+ },
+ {
+  "id": 12,
+  "text": "Aap ka bijli ka bill na bharne par connection kat jayega. Abhi is number pe call karein 0300xxxxxxx",
+  "label": "scam",
+  "type": "impersonation",
+  "why": "Bill ke liye official number ya app use karo."
+ },
+ {
+  "id": 13,
+  "text": "Online job: Daraz ke products like karein, har like pe 100 rupay. Pehle 1000 deposit karein.",
+  "label": "scam",
+  "type": "job",
+  "why": "Deposit wali job scam hoti hai."
+ },
+ {
+  "id": 14,
+  "text": "Sir aap ka courier aya hai magar address galat hai. Link pe address update karein aur 200 fee dein.",
+  "label": "scam",
+  "type": "parcel",
+  "why": "Chhoti fee aur link, classic parcel scam."
+ },
+ {
+  "id": 15,
+  "text": "Ammi, main hospital mein hoon, accident ho gaya. Foran 20000 is account mein bhejein.",
+  "label": "scam",
+  "type": "impersonation",
+  "why": "Panic bana kar paise maangte hain. Pehle call karo."
+ },
+ {
+  "id": 16,
+  "text": "Aap ke easypaisa account mein ghalti se paise aa gaye hain, wapas bhejein warna FIR hogi.",
+  "label": "scam",
+  "type": "wrong",
+  "why": "Dhamki aur jaldi, dono red flags."
+ },
+ {
+  "id": 17,
+  "text": "Last chance! Aap ka account band hone wala hai, abhi password enter karein: http://acc0unt-verify.xyz",
+  "label": "scam",
+  "type": "otp",
+  "why": "Password sirf official app mein daalo."
+ },
+ {
+  "id": 18,
+  "text": "Free recharge 500 Rs, bas apna number aur code is link pe dein: muft-load.top",
+  "label": "scam",
+  "type": "prize",
+  "why": "Free recharge ka link scam hai."
+ },
+ {
+  "id": 19,
+  "text": "Mubarak! Aap ne Benazir Income Support ka inaam jeeta hai. Processing fee 2000 jama karwayein.",
+  "label": "scam",
+  "type": "prize",
+  "why": "Sarkari program fees nahi maangte."
+ },
+ {
+  "id": 20,
+  "text": "Dear user, aap ki delivery hold hai. Customs charges 1500 abhi pay karein warna parcel wapas.",
+  "label": "scam",
+  "type": "parcel",
+  "why": "Dhamki aur charges, parcel scam."
+ },
+ {
+  "id": 21,
+  "text": "Your OTP for HBL login is 482913. Never share this code with anyone.",
+  "label": "safe",
+  "type": "otp",
+  "why": "Asli OTP ke saath 'share na karein' likha hota hai."
+ },
+ {
+  "id": 22,
+  "text": "Kal class kitne baje hai? Notes bhej do please.",
+  "label": "safe",
+  "type": "chat",
+  "why": "Aam dost ki baat."
+ },
+ {
+  "id": 23,
+  "text": "You have received Rs 1,500 from Ali Raza. Balance Rs 4,200. TID 82731.",
+  "label": "safe",
+  "type": "alert",
+  "why": "Sirf receipt hai, koi maang nahi."
+ },
+ {
+  "id": 24,
+  "text": "Mujhe aaj call aayi ke mera inaam nikla hai. Ye fraud hai, aap log bhi hoshiyar rahein.",
+  "label": "safe",
+  "type": "awareness",
+  "why": "Scam ke bare mein batana scam nahi hota."
+ },
+ {
+  "id": 25,
+  "text": "Daraz sale! Aaj 40% off, app mein dekhein. Terms apply.",
+  "label": "safe",
+  "type": "promo",
+  "why": "Honest ad hai, na paise maange na OTP."
+ },
+ {
+  "id": 26,
+  "text": "Aap ka bill 2,340 rupay hai. Akhri tareekh 15 December. Shukriya.",
+  "label": "safe",
+  "type": "alert",
+  "why": "Sirf reminder hai."
+ },
+ {
+  "id": 27,
+  "text": "PTA ke mutabiq kisi ko bhi OTP ya PIN na dein. Bank kabhi nahi maangta.",
+  "label": "safe",
+  "type": "awareness",
+  "why": "Awareness message."
+ },
+ {
+  "id": 28,
+  "text": "Bhai match dekhne chalna hai aaj raat? 9 baje ground pe milte hain.",
+  "label": "safe",
+  "type": "chat",
+  "why": "Dost ki dawat."
+ },
+ {
+  "id": 29,
+  "text": "Your parcel has been delivered. Thank you for shopping with us.",
+  "label": "safe",
+  "type": "alert",
+  "why": "Sirf delivery ki ittila."
+ },
+ {
+  "id": 30,
+  "text": "Salary credited: Rs 65,000 to your account ending 4417. Available balance Rs 71,200.",
+  "label": "safe",
+  "type": "alert",
+  "why": "Alert hai, kuch maanga nahi gaya."
+ },
+ {
+  "id": 31,
+  "text": "Ammi ne kaha hai aaj khana ghar pe khana, bahir nahi jana.",
+  "label": "safe",
+  "type": "chat",
+  "why": "Ghar ki baat."
+ },
+ {
+  "id": 32,
+  "text": "Assignment kal submit karni hai, tum ne kar li? Link groups mein hai.",
+  "label": "safe",
+  "type": "chat",
+  "why": "Aam taleemi baat, koi dhoka nahi."
+ },
+ {
+  "id": 33,
+  "text": "Sim package activated: 5GB data valid for 7 days. Dial *123# for balance.",
+  "label": "safe",
+  "type": "alert",
+  "why": "Operator ka asli alert."
+ },
+ {
+  "id": 34,
+  "text": "Dear customer, apna card kisi ko na dein. Meezan Bank aap se kabhi PIN nahi maangta.",
+  "label": "safe",
+  "type": "awareness",
+  "why": "Bank ki hidayat, koi maang nahi."
+ },
+ {
+  "id": 35,
+  "text": "Meeting kal 11 baje hai, room 204 mein. Please time pe aana.",
+  "label": "safe",
+  "type": "chat",
+  "why": "Office ki baat."
+ },
+ {
+  "id": 36,
+  "text": "Aap ke order #8821 ka payment 2,499 receive ho gaya. Delivery 3 din mein.",
+  "label": "safe",
+  "type": "alert",
+  "why": "Receipt hai."
+ },
+ {
+  "id": 37,
+  "text": "Eid mubarak! Allah aap ko khushiyan de. Aap ka khayal rakhna.",
+  "label": "safe",
+  "type": "chat",
+  "why": "Mubarakbad, inaam nahi."
+ },
+ {
+  "id": 38,
+  "text": "Reminder: Dentist appointment kal 5 baje. Reply C to confirm.",
+  "label": "safe",
+  "type": "alert",
+  "why": "Appointment reminder."
+ },
+ {
+  "id": 39,
+  "text": "Bhai paise wapas kab dega? Maine pichle hafte 2000 diye the, kal tak de dena.",
+  "label": "safe",
+  "type": "chat",
+  "why": "Dost ka apna udhaar, scam nahi."
+ },
+ {
+  "id": 40,
+  "text": "Your HBL OTP is 1827. Do not share it with anyone including bank staff.",
+  "label": "safe",
+  "type": "otp",
+  "why": "Warning ke saath asli OTP."
+ }
+]
