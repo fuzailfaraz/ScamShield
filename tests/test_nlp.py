@@ -54,3 +54,28 @@ def test_highlights_use_javascript_offsets():
     h = P.predict(text)["highlights"][0]
     raw = text.encode("utf-16-le")
     assert raw[h["start"] * 2:h["end"] * 2].decode("utf-16-le") in ("inaam", "jeeta hai")
+
+
+@pytest.mark.parametrize("word", ["app", "main", "me", "he", "kiya", "link", "pass", "class"])
+def test_leaves_ambiguous_or_english_words(word):
+    assert normalize(word) == word
+
+
+@pytest.mark.parametrize("text", [
+    "Tap to win a free car today",
+    "You have been selected for a free laptop scheme, claim now",
+    "Apka parcel ruka hai, delivery ke liye 1500 transfer karein is account me",
+    "Reward milega, 5 hazar jama karwayein",
+])
+def test_generic_gaps(text):
+    assert P.predict(text)["verdict"] != "safe"
+
+
+@pytest.mark.parametrize("text", [
+    "Easypaisa: Aap ne successfully 12500 PKR transfer kar diye hain. Trx ID: 79762047.",
+    "Salary credited Rs 65,000. Balance 71,200.",
+    "Kal 3 baje class hai, 2 hazar wala notebook le ana",
+    "You can win this game if you practice",
+])
+def test_no_new_false_alarms(text):
+    assert P.predict(text)["verdict"] == "safe"

@@ -1,4 +1,5 @@
 """Map Roman Urdu spelling variants to one form. URLs, digits and <PLACEHOLDERS> are never changed."""
+import json
 import re
 from pathlib import Path
 
@@ -6,18 +7,22 @@ from .common import URL
 
 VARIANTS = {
     "inaam": "inam inaaam enaam enam innam", "paise": "paisay pese paisy pesay paisey paisee",
-    "nahi": "nahin nhi nai nahe ni", "hai": "hay he hy haii", "hain": "hein hen hyn",
+    "nahi": "nahin nhi nai nahe ni", "hai": "hay hy haii", "hain": "hein hen hyn",
     "aap": "ap aapp", "aapka": "apka apkaa aapkaa", "aapki": "apki", "karein": "karen kren krein karain",
     "karo": "kro kroo karoo", "jaldi": "jldi jaldee jaldy", "mubarak": "mubark mobarak mubaarak mubarik",
     "bhejein": "bhejen bhjein bhejain", "bhejo": "bhjo bhaijo", "batayein": "batayen btayein btayen bataein",
     "batao": "btao btaoo", "abhi": "abi abhe abhii", "ghalti": "galti ghalty galty glti",
-    "raha": "rha", "rahi": "rhi", "kya": "kia kiya kyaa", "mein": "main me mn", "liye": "lye lia liay liyay",
+    "raha": "rha", "rahi": "rhi", "kya": "kia kyaa", "mein": "mn", "liye": "lye lia liay liyay",
     "shukriya": "shukria shukrya", "qurandazi": "kurandazi quraandazi qurandaazi", "account": "acount acc akount accont",
     "block": "blok blocked", "number": "numbr nmbr no.", "message": "msg mesage messege", "please": "plz pls plzz",
     "bank": "bnk", "lottery": "lotry lottry lotery", "easypaisa": "easypesa easypasa ezypaisa easypaysa",
     "jazzcash": "jazcash jazzkash", "rupay": "rupaye rupy rupey", "muft": "mft muftt", "wapas": "wapis wapiss vapas",
 }
 CANON = {v: k for k, vs in VARIANTS.items() for v in vs.split()}
+_zen = Path(__file__).with_name("variants_zenodo.json")
+if _zen.exists():  # learned from Zenodo raw/normalized pairs (build_variants.py); hand-written entries win
+    for _v, _c in json.loads(_zen.read_text(encoding="utf-8")).items():
+        CANON.setdefault(_v, CANON.get(_c, _c))
 PROTECTED = re.compile(rf"({URL.pattern[4:]}|<[A-Z]+>|\S*\d\S*)", re.I)
 
 
@@ -45,7 +50,8 @@ class Normalizer:
         self.fuzzy = [w for w in VARIANTS if len(w) >= 5]
 
     def word(self, w: str) -> str:
-        for cand in (w, _squash(w), re.sub(r"([a-z])\1+", r"\1", w)):
+        cands = (w, _squash(w), re.sub(r"([a-z])\1+", r"\1", w)) if len(w) >= 5 else (w, _squash(w))
+        for cand in cands:
             if cand in CANON:
                 return CANON[cand]
             if cand in VARIANTS:

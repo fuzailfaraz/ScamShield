@@ -20,7 +20,7 @@ def find(df, *names):
 
 def convert(df) -> pd.DataFrame:
     text_col = find(df, "raw_text", "text", "message")
-    label_col = find(df, "label", "class")
+    label_col = find(df, "labels", "label", "class")
     if not text_col or not label_col:
         raise SystemExit(f"Could not find text/label columns in: {list(df.columns)}")
     labels = df[label_col].astype(str).str.strip().str.lower().map(LABELS)

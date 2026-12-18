@@ -30,3 +30,17 @@
 - [ ] Test on 3 real phones (Android Chrome, iPhone Safari, low-end Android); haptics/share need a real device
 - [ ] Native review of Roman Urdu and Urdu copy; verify NCCIA 1799 on an official page
 ## Phase 7: Evaluation, usability test, report: team
+
+## Update 19 Dec (no form labels yet)
+- [x] Normalizer: 18 variants learned from Zenodo raw/normalized pairs (variants_zenodo.json); fixed wrong mappings found on real form text ("app", "kiya", "main/me/he" are left alone). 70 tests pass.
+- [x] Zenodo-only baselines (zenodo_baseline.py): F1 = 1.000 for NB, LogReg and SVM under random split, group split AND capped templates. Zenodo is too easy to say anything about generalisation. Do not report it as a result.
+- [x] Diagnostic (unlabelled form messages, nothing tuned on it): a Zenodo-trained LogReg gives low scam probability to English scam messages (about 0.06 to 0.37, e.g. "You have won a car plz click the link"). This confirms the English-means-safe shortcut. E1 on the labelled form test set will measure it properly.
+- [ ] BLOCKED: two members label the form sheets -> build_dataset -> train -> experiments. Form 2 needed for a test set of 100+.
+
+## Update 19 Dec (provisional, labels by Claude)
+- [x] Provisional labels, Phase 2-4 pipeline run end to end in a scratch copy. Real repo test set NOT frozen.
+- [x] Rules gaps fixed (English 'win' phrases, amounts without 'rupay', receipts no longer flagged). 78 tests pass. STOP rule changes before the real freeze.
+- [x] Provisional model in models/ (see models/PROVISIONAL.txt). API + web app tested together in Chromium (real API, CORS ok, error state ok).
+- [x] API latency (local, with LIME explanations): median about 0 s, p95 0.11 s. Hugging Face free CPU will be slower: measure there.
+- Provisional test results (75 messages, labels by Claude): E1 recall 0.76 / FP 0.11; E2 recall 0.82 / FP 0.03; deployed hybrid recall 0.71 / FP 0.00; rules only recall 0.63 / FP 0.00. See experiments_PROVISIONAL.json. Too small to compare models.
+- [ ] XLM-RoBERTa: not run (needs GPU on Colab).

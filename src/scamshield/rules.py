@@ -42,16 +42,18 @@ CREDENTIAL = rx("otp", "pin", "cnic", "password", "passward", "cvv", "atm card",
                 "tasdeeqi code", "shanakhti card", "code")
 REQUEST = rx("bhej(?:o|ein|en|in|do|den|dein)?", "bata(?:o|yein|yen|ein|en|do|den|dein|iye)?", "send", "share",
              "de do", "dein", "den", "enter", "confirm", "verify", "likh(?:o|ein)?", "forward", "submit", "provide",
-             "reply", "darj kar(?:o|ein)?")
+             "reply", "darj kar(?:o|ein)?", "rabta kar\\w*", "call kar\\w*", "sms kar\\w*", "contact", "pin code dain")
 NEGATED = rx("(?:never|do not|don'?t|dont) (?:share|send|tell|disclose|give|forward)",
              "(?:kisi|kisi bhi shakhs) (?:ko|se|ke sath) (?:(?:bhi|hargiz|kabhi) )?(?:share |shair )?(?:na|mat|nah) (?:share |shair )?(?:karein|karen|karo|kren|batayein|batayen|batao|dein|den|do|bhejein|bhejen|bhejo)?",
              "(?:share|send) (?:na|mat|nah) (?:karein|karen|karo|kren)",
              "(?:na|mat) (?:batayein|batayen|batao|batana|dein|den|bhejein|bhejen|bhejo|share karein|share karen|share karo)",
              "share (?:karne|karny) se (?:bachein|gurez)")
-MONEY_VERB = rx("bhej(?:o|ein|en|do|den|dein)?", "send", "transfer", "jama kar(?:wa|a)?(?:o|ein|en|yein)?", "pay",
-                "ada kar(?:o|ein|en)?", "load kar(?:wa)?(?:o|ein|en)?", "deposit", "wapas kar(?:o|ein|en|do|den|dein)?",
-                "de do")
-MONEY_NOUN = rx("rs", "pkr", "rupees", "rupay", "rupaye", "paise", "paisay", "paisa", "pese", "amount", "raqam",
+MONEY_VERB = rx("bhej(?:o|ein|en|do|den|dein|dijiye)", "transfer kar(?:o|ein|en|do|den|dein|dijiye|wa(?:o|ein|en))",
+                "jama kar(?:wa)?(?:o|ein|en|yein)", "ada kar(?:o|ein|en)", "load kar(?:wa)?(?:o|ein|en)",
+                "wapas (?:kar[\\s-]?)?(?:o|ein|en|do|den|dein|dijiye|bhej\\w*)", "de do", "deposit kar(?:o|ein|en|wa\\w*)",
+                "(?:please|kindly|now|must|immediately|abhi) (?:send|transfer|pay|deposit)",
+                "(?:send|transfer|pay|deposit) (?:me|us|now|rs|pkr|\\d)")
+MONEY_NOUN = rx("\\d{3,}(?:,\\d{3})*", "lakh", "hazar", "hazaar", "rs", "pkr", "rupees", "rupay", "rupaye", "paise", "paisay", "paisa", "pese", "amount", "raqam",
                 "fee", "fees", "charges", "balance", "load", "easypaisa", "jazzcash", "advance")
 
 SIMPLE = {
@@ -59,11 +61,12 @@ SIMPLE = {
                   "\\d+ (?:ghante|ghanton|minute|mint) (?:mein|me|main|ke andar)", "last chance", "warna", "varna", "expire"),
     "prize_bait": rx("inaam", "inam", "lottery", "lucky draw", "qurandazi", "prize", "jackpot", "you (?:have )?won",
                      "(?:aap|ap) (?:ne )?jeet", "jeeta hai", "jeeto pakistan", "free (?:iphone|gift|recharge|mb|data)",
-                     "muft", "bisp", "benazir (?:income|kafalat)", "ehsaas program"),
+                     "muft", "bisp", "(?:click|tap) (?:here )?to (?:win|claim|get)", "chance to win", "to win (?:an? |the )?\\w+", "you (?:have )?(?:been )?(?:selected|chosen)", "free (?:laptop|car|gift|subscription|scheme|reward)", "reward", "benazir (?:income|kafalat)", "ehsaas program"),
     "pretends_authority": rx("state bank", "bisp", "benazir", "fia", "pta", "nadra", "fbr", "police", "bank manager",
                              "head ?office", "helpline", "customer (?:care|service)", "hbl", "ubl", "meezan", "mcb",
                              "jazz ?cash", "easy ?paisa", "army"),
-    "account_threat": rx("(?:account|sim|card|number|wallet) (?:\\w+ ){0,3}(?:block|blocked|band|bund|suspend(?:ed)?|freeze|deactivate(?:d)?)",
+    "contact_number": rx("(?:is|diye gaye|diye gye|given) number (?:par|pe|pr|per|on)", "number (?:par|pe|pr) (?:rabta|call|sms|message|msg|send|bhej)"),
+    "account_threat": rx("(?:account|acc|acount|sim|card|wallet) (?:\\w+ ){0,4}hack", "hack (?:ho|hone|hogya|hogaya)", "(?:account|sim|card|number|wallet) (?:\\w+ ){0,3}(?:block|blocked|band|bund|suspend(?:ed)?|freeze|deactivate(?:d)?)",
                          "(?:block|band|bund|suspend) (?:ho|kar) (?:jaye ?g[aei]|diya (?:jaye ?ga|gaya))"),
     "job_bait": rx("ghar bethe", "ghar baithe", "work from home", "online (?:job|earning|kaam)", "part ?time (?:job|kaam)",
                    "daily (?:\\d+ )?(?:kama|earn|income)", "rozana (?:\\w+ ){0,2}kama", "registration fee", "job offer"),
@@ -77,7 +80,7 @@ AWARENESS = rx("fraud hai", "scam hai", "fake hai", "beware", "hoshiyar", "khaba
 
 WEIGHTS = {"asks_otp": .75, "has_link": .35, "urgency": .2, "prize_bait": .55, "asks_money": .45,
            "pretends_authority": .2, "account_threat": .4, "job_bait": .5, "parcel": .2, "wrong_transfer": .5,
-           "family_emergency": .45, "has_phone": .15}
+           "family_emergency": .45, "has_phone": .15, "contact_number": .25}
 
 
 def analyze(text: str) -> dict:

@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .common import SCHEMA
+from .common import SCHEMA, read_table
 
 SEED = 42
 
@@ -22,7 +22,7 @@ def cohen_kappa(a, b):
 
 
 def merge_annotations(form, sheet1, sheet2):
-    s1, s2 = pd.read_csv(sheet1, dtype=str).fillna(""), pd.read_csv(sheet2, dtype=str).fillna("")
+    s1, s2 = read_table(sheet1).fillna(""), read_table(sheet2).fillna("")
     m = form.drop(columns=["label", "scam_type", "is_hard_negative", "annotator_1", "annotator_2"]).merge(
         s1[["id", "label", "scam_type", "is_hard_negative"]].rename(columns=lambda c: c if c == "id" else c + "_1"), on="id").merge(
         s2[["id", "label", "scam_type", "is_hard_negative"]].rename(columns=lambda c: c if c == "id" else c + "_2"), on="id")
@@ -68,8 +68,8 @@ def split_zenodo(zen, cap=5):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--form", default="data/interim/form1_clean.csv")
-    ap.add_argument("--sheet1", default="data/interim/form1_annotator1.csv")
-    ap.add_argument("--sheet2", default="data/interim/form1_annotator2.csv")
+    ap.add_argument("--sheet1", default="data/interim/form1_annotator1.xlsx")
+    ap.add_argument("--sheet2", default="data/interim/form1_annotator2.xlsx")
     ap.add_argument("--zenodo", default="data/processed/zenodo.csv")
     ap.add_argument("--cap", type=int, default=5)
     ap.add_argument("--out", default="data/processed/messages.csv")

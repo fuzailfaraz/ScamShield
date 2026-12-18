@@ -10,6 +10,7 @@ from .content import ADVICE, FLAGS
 from .normalizer import normalize
 from .rules import WEIGHTS, analyze, scam_type
 
+STOP = set("apka apki aapka aapki aap ap hai hain ka ki ke ko se mein me main is iss ye wo or aur to the a an of and you your for hoga hogi liye k".split())
 DEFAULTS = {"model_weight": .6, "sus": 35, "scam": 70}
 
 
@@ -49,7 +50,7 @@ class Predictor:
         exp = LimeTextExplainer(class_names=["legit", "scam"], split_expression=r"\s+", random_state=0).explain_instance(
             text, lambda xs: np.array([[1 - p, p] for p in self.proba(xs)]), num_features=6,
             num_samples=100 if self.transformer else 500)
-        return {w: s for w, s in exp.as_list() if s > 0.02}
+        return {w: s for w, s in exp.as_list() if s > 0.04 and w.lower().strip('.,!?') not in STOP and len(w) > 2}
 
     def predict(self, text: str, ui_lang="rur") -> dict:
         rules = analyze(text)

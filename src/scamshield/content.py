@@ -19,6 +19,7 @@ FLAGS = {
     "parcel": ("Mentions a parcel", "Parcel ki baat", "پارسل کا ذکر"),
     "wrong_transfer": ("'Sent by mistake' story", "'Ghalti se paise gaye' wali kahani", "غلطی سے پیسے جانے کی کہانی"),
     "family_emergency": ("May be posing as family", "Ghar wala ban kar baat", "گھر والا بن کر بات"),
+    "contact_number": ("Tells you to contact a number", "Is number pe rabta karne ko keh raha hai", "اس نمبر پر رابطہ کرنے کو کہہ رہا ہے"),
     "has_phone": ("Asks you to use a phone number", "Phone number diya hai", "فون نمبر دیا گیا ہے"),
 }
 ADVICE = {

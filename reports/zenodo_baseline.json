@@ -1,0 +1,17 @@
+{
+ "nb": {
+  "random_split_f1": "1.000 +- 0.000",
+  "group_split_f1": "1.000 +- 0.000",
+  "group_split_capped_f1": "1.000 +- 0.000"
+ },
+ "logreg": {
+  "random_split_f1": "1.000 +- 0.000",
+  "group_split_f1": "1.000 +- 0.000",
+  "group_split_capped_f1": "1.000 +- 0.000"
+ },
+ "svm": {
+  "random_split_f1": "1.000 +- 0.000",
+  "group_split_f1": "1.000 +- 0.000",
+  "group_split_capped_f1": "1.000 +- 0.000"
+ }
+}
