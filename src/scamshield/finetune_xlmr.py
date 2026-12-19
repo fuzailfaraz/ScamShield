@@ -26,8 +26,18 @@ def main():
                                                                id2label={0: "legit", 1: "scam"}, label2id={"legit": 0, "scam": 1})
     args = TrainingArguments(a.out, learning_rate=2e-5, per_device_train_batch_size=16, num_train_epochs=3, seed=a.seed,
                              eval_strategy="epoch", save_strategy="no", report_to=[])
-    Trainer(model=model, args=args, train_dataset=ds(df[df.split == "train"]), eval_dataset=ds(df[df.split == "val"])).train()
+    val = df[df.split == "val"]
+    trainer = Trainer(model=model, args=args, train_dataset=ds(df[df.split == "train"]), eval_dataset=ds(val))
+    trainer.train()
     model.save_pretrained(a.out); tok.save_pretrained(a.out)  # never evaluate on split == test here
+    # validation probabilities: used to tune the hybrid weights and thresholds (MR-05)
+    import numpy as np
+    from sklearn.metrics import f1_score
+    logits = trainer.predict(ds(val)).predictions
+    p = torch.softmax(torch.tensor(logits), dim=-1)[:, 1].numpy()
+    y = (val.label == "scam").astype(int).values
+    pd.DataFrame({"id": val.id.values, "p_scam": p, "y": y}).to_csv(f"{a.out}/val_probs.csv", index=False)
+    print(f"seed {a.seed}: validation F1 = {f1_score(y, p >= .5):.3f}")
 
 
 if __name__ == "__main__":

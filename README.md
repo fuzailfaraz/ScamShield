@@ -16,7 +16,7 @@ Roman Urdu scam and phishing message detection (NLP course project). Team: Fuzai
 | src/scamshield | Python code |
 | notebooks | Colab notebooks |
 | api, web | Phase 5 and 6 |
-| reports | Guides, audit, SRD changes |
+| reports | Guides, audit, SRD changes, report draft, usability kit, demo script, viva prep |
 
 ## Phase 1 commands (run from the repo root)
 1. Save the Google Form export as `data/raw/form1.csv`.
