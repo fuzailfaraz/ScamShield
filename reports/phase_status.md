@@ -44,3 +44,11 @@
 - [x] API latency (local, with LIME explanations): median about 0 s, p95 0.11 s. Hugging Face free CPU will be slower: measure there.
 - Provisional test results (75 messages, labels by Claude): E1 recall 0.76 / FP 0.11; E2 recall 0.82 / FP 0.03; deployed hybrid recall 0.71 / FP 0.00; rules only recall 0.63 / FP 0.00. See experiments_PROVISIONAL.json. Too small to compare models.
 - [ ] XLM-RoBERTa: not run (needs GPU on Colab).
+
+## Update 19 Dec (evening)
+- [x] notebooks/01_xlmr_colab.ipynb and finetune_xlmr.py (now saves validation probabilities). NOT RUN: needs a GPU and the real labelled data. Written without a test run, so expect small fixes on the first Colab run.
+- [x] DEPLOY.md (Hugging Face Space + Netlify), deploy/hf_space_README.md. Not yet followed on a real account.
+
+## Update 19 Dec (night): Phase 7 prep
+- [x] report_draft.md (all [FILL] marks need real numbers), usability_test.md, demo_script.md, viva_prep.md
+- [ ] Run the usability test, final test run once, finish the report, slides (after results), rehearse the viva.

@@ -40,14 +40,38 @@ def near_duplicate(key: str, seen: list, threshold=0.92) -> bool:
                for s in seen)
 
 
-def clean(df, text_cols, source, salt, name_col=None, consent_col=None):
+TALLY_META = ("submission id", "respondent id", "submitted at", "created at", "timestamp")
+TALLY_CONSENT_PREFIX = "Main ijazat"
+TALLY_AGE_PREFIX = "Meri umar"
+
+
+def consent_ok(value):
+    """Checkbox exports differ (true/false, Yes/No, label text, blank). Blank or false means no consent."""
+    if pd.isna(value):
+        return False
+    return str(value).strip().lower() not in ("", "false", "no", "0", "unchecked", "nan")
+
+
+def tally_columns(df):
+    """Form 2 columns in a Tally CSV export. Every column that is not metadata, consent or the 18+ box is
+    a message column, so this keeps working if a question title is reworded."""
+    cols = list(df.columns)
+    consent = next((c for c in cols if str(c).startswith(TALLY_CONSENT_PREFIX)), None)
+    age = next((c for c in cols if str(c).startswith(TALLY_AGE_PREFIX)), None)
+    text = [c for c in cols if c not in (consent, age) and str(c).strip().lower() not in TALLY_META]
+    return text, consent, age
+
+
+def clean(df, text_cols, source, salt, name_col=None, consent_col=None, age_col=None):
     """Return (kept, removed) data frames."""
-    missing = [c for c in [*text_cols, name_col, consent_col] if c and c not in df.columns]
+    missing = [c for c in [*text_cols, name_col, consent_col, age_col] if c and c not in df.columns]
     if missing:
         raise SystemExit(f"Columns not found: {missing}. Use --list-columns.")
     kept, removed, seen = [], [], []
     for row_no, row in df.iterrows():
-        if consent_col and pd.isna(row[consent_col]):
+        if consent_col and not consent_ok(row[consent_col]):
+            continue
+        if age_col and not consent_ok(row[age_col]):
             continue
         name = str(row[name_col]).strip().lower() if name_col and pd.notna(row[name_col]) else ""
         rid = respondent_id(" ".join(name.split()) or f"{source}-row-{row_no}", salt)
@@ -105,6 +129,8 @@ def main():
     ap.add_argument("--text-cols", nargs="+")
     ap.add_argument("--name-col", help="used only to group one person's messages, never saved")
     ap.add_argument("--consent-col")
+    ap.add_argument("--tally", action="store_true",
+                    help="Tally export of Form 2: finds the question, consent and 18+ columns by themselves")
     ap.add_argument("--list-columns", action="store_true")
     ap.add_argument("--out", default="data/interim")
     args = ap.parse_args()
@@ -112,9 +138,16 @@ def main():
     if args.list_columns:
         print("\n".join(df.columns))
         return
+    age_col = None
+    if args.tally:
+        args.text_cols, args.consent_col, age_col = tally_columns(df)
+        args.source = "form2" if args.source == "form1" else args.source
+        print("Tally columns used:", args.text_cols, "| consent:", args.consent_col, "| 18+:", age_col)
+        if not args.text_cols or not args.consent_col or not age_col:
+            ap.error("could not find the Form 2 columns; run --list-columns and pass them by hand")
     if not args.text_cols:
         ap.error("--text-cols is required")
-    kept, removed = clean(df, args.text_cols, args.source, get_salt(), args.name_col, args.consent_col)
+    kept, removed = clean(df, args.text_cols, args.source, get_salt(), args.name_col, args.consent_col, age_col)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     kept.to_csv(out / f"{args.source}_clean.csv", index=False)
