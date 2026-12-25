@@ -12,7 +12,7 @@ export default function App() {
   const { t, rtl } = useSettings()
   const [tab, setTab] = useState('check')
   return (
-    <div className="mx-auto max-w-md min-h-screen pb px-4 pt-4 md:max-w-xl" dir={rtl ? 'rtl' : 'ltr'}>
+    <div className={`mx-auto max-w-md min-h-screen pb px-4 pt-4 md:max-w-xl${rtl ? ' rtl' : ''}`} dir={rtl ? 'rtl' : 'ltr'}>
       <header className="flex items-center justify-between mb-3">
         <h1 className="head text-xl font-bold">🛡️ Scam <span className="text-lime">Shield</span></h1>
         {USE_MOCK && <span className="text-[11px] px-2 py-1 rounded-full glass text-mute">{t('mock')}</span>}

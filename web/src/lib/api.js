@@ -26,4 +26,6 @@ async function call(path, body, ms = 15000) {
 }
 
 export const predict = (text, ui_lang) => (USE_MOCK ? mockPredict(text, ui_lang) : call('/predict', { text, ui_lang }))
+export const canReport = () => (USE_MOCK ? Promise.resolve(true)
+  : fetch(`${API}/health`).then((r) => r.json()).then((j) => !!j.reporting).catch(() => false))
 export const report = (text) => (USE_MOCK ? new Promise((r) => setTimeout(r, 400)) : call('/report', { text }))

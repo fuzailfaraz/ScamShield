@@ -14,7 +14,7 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import FeatureUnion, make_pipeline
 from sklearn.svm import LinearSVC
 
-from .normalizer import normalize
+from .normalizer import for_model
 from .rules import analyze
 
 
@@ -30,7 +30,7 @@ def models(seed=0):
 
 
 def prep(df, use_norm=True):
-    return [normalize(t) if use_norm else t.lower() for t in df.text]
+    return [for_model(t) if use_norm else t.lower() for t in df.text]
 
 
 def tune_hybrid(p_model, rule, y):

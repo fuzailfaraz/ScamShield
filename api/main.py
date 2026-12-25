@@ -37,7 +37,7 @@ async def bad_request(request, exc):  # do not echo the submitted text back
 @app.middleware("http")
 async def rate_limit(request: Request, call_next):
     if request.method == "POST":
-        ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0].strip()
+        ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[-1].strip()  # last entry is added by the proxy; earlier ones can be faked
         q, now = hits[ip], time.time()
         while q and now - q[0] > WINDOW:
             q.popleft()
@@ -59,7 +59,7 @@ def predict(req: Req):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "engine": predictor.engine}
+    return {"status": "ok", "engine": predictor.engine, "reporting": bool(REPORT_FILE)}
 
 
 # Opt-in reporting (FR-11, FR-18). Off unless REPORT_FILE is set. Only redacted text is written.

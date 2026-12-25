@@ -30,7 +30,7 @@ export default function Highlighted({ text, highlights, flags, verdict }) {
       {shown && (
         <div className="glass rounded-2xl p-3 mt-2 text-sm" role="status">
           <b>“{text.slice(shown.start, shown.end)}”</b> · {t('risk')} {Math.round(shown.weight * 100)}%
-          <div className="text-mute mt-1">{t('why')}: {flags.map((f) => f[key]).join(' · ') || '—'}</div>
+          <div className="text-mute mt-1">{t('why')}: {flags.filter((f) => !shown.codes || shown.codes.includes(f.code)).map((f) => f[key]).join(' · ') || t('modelWord')}</div>
         </div>
       )}
     </div>

@@ -32,4 +32,4 @@ Opt-in reporting stays OFF unless you add secrets `REPORT_FILE=/tmp/reports.json
 - [ ] Verify the helplines in `web/config/helplines.json` on official PTA and NCCIA pages, then change `official_source` to true.
 - [ ] Test on Android Chrome, iPhone Safari and a low-end Android phone.
 - [ ] Roman Urdu and Urdu text reviewed by a native speaker.
-- [ ] Replace the provisional model with the one trained on the team's labels.
+- [x] Provisional model replaced with `v2` (`python -m src.scamshield.build_v2`, saved under `scikit-learn==1.10.0`). On a fresh clone, copy `models/{fast.joblib,hybrid.json}` into `models/` before running `docker build` (since `models/` is gitignored).

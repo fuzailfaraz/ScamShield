@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import confetti from 'canvas-confetti'
 import Gauge, { COLORS } from './Gauge'
 import Highlighted from './Highlighted'
 import { useSettings } from '../lib/settings'
-import { report } from '../lib/api'
+import { report, canReport } from '../lib/api'
 import { shareResult } from '../lib/shareCard'
 import helplines from '../../config/helplines.json'
 
@@ -17,13 +16,14 @@ export default function Result({ data, text, onAgain, lang }) {
   const { t, reduce } = useSettings()
   const [rep, setRep] = useState('idle') // idle | ask | sending | done | fail
   const [note, setNote] = useState('')
+  const [reporting, setReporting] = useState(false)
+  useEffect(() => { canReport().then(setReporting) }, [])
   const v = data.verdict
   const flagKey = lang === 'ur' ? 'label_ur' : lang === 'rur' ? 'label_rur' : 'label_en'
 
   useEffect(() => {
     if (v === 'scam') navigator.vibrate?.([120, 60, 120])
-    if (v === 'safe' && !reduce) confetti({ particleCount: 90, spread: 70, origin: { y: 0.35 }, colors: ['#3DFFB0', '#C6FF3D', '#7C5CFF'], disableForReducedMotion: true })
-  }, [v, reduce])
+  }, [v])
 
   const anim = reduce ? '' : v === 'scam' ? 'anim-shake' : v === 'suspicious' ? 'anim-wobble' : ''
   const line = v === 'scam' ? t('scamLine') : v === 'suspicious' ? t('susLine') : t('safeLine')
@@ -79,7 +79,7 @@ export default function Result({ data, text, onAgain, lang }) {
       </div>
       {note && <p className="text-sm text-sus text-center" role="status">{note}</p>}
 
-      {rep === 'idle' && <button onClick={() => setRep('ask')} className="w-full text-sm text-mute underline">🚩 {t('report')}</button>}
+      {reporting && rep === 'idle' && <button onClick={() => setRep('ask')} className="w-full text-sm text-mute underline">🚩 {t('report')}</button>}
       {rep === 'ask' && (
         <div className="glass rounded-2xl p-3 text-sm">
           <p>{t('reportAsk')}</p>

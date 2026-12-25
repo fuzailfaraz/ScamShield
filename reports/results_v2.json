@@ -1,0 +1,72 @@
+{
+ "labels": {
+  "kappa_as_labelled": 0.353,
+  "kappa_unsure_as_legit": 0.778
+ },
+ "rows": {
+  "zenodo": 628,
+  "form1_train": 70,
+  "form1_test": 70,
+  "form2_synthetic": 787
+ },
+ "options": {
+  "without Form 2": {
+   "weight": null,
+   "cfg": {
+    "model_weight": 0.6,
+    "sus": 35,
+    "scam": 50
+   },
+   "cross_validation": {
+    "caught": 31,
+    "scams": 33,
+    "false_alarms": 1,
+    "legit": 37
+   },
+   "objective": 0.9
+  },
+  "Form 2 weight 0.25": {
+   "weight": 0.25,
+   "cfg": {
+    "model_weight": 0.8,
+    "sus": 45,
+    "scam": 55
+   },
+   "cross_validation": {
+    "caught": 32,
+    "scams": 33,
+    "false_alarms": 1,
+    "legit": 37
+   },
+   "objective": 0.916
+  },
+  "Form 2 weight 1": {
+   "weight": 1.0,
+   "cfg": {
+    "model_weight": 0.6,
+    "sus": 35,
+    "scam": 55
+   },
+   "cross_validation": {
+    "caught": 32,
+    "scams": 33,
+    "false_alarms": 1,
+    "legit": 37
+   },
+   "objective": 0.916
+  }
+ },
+ "chosen": "Form 2 weight 0.25",
+ "test_without_form2": {
+  "caught": 27,
+  "scams": 37,
+  "false_alarms": 2,
+  "legit": 33
+ },
+ "test": {
+  "caught": 27,
+  "scams": 37,
+  "false_alarms": 2,
+  "legit": 33
+ }
+}

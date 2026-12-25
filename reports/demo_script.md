@@ -9,5 +9,5 @@ Setup before you start: open the app once so the free server is awake, check `/h
 6. (60 s) Honest results slide: E1 vs E2 gap, false-alarm rate with counts, the limitations (small data, volunteer-written messages, Zenodo is templated).
 7. (30 s) Close: "It reduces risk. It cannot guarantee safety."
 
-If the API is down: switch to the mock tab and say so. If asked "is this real AI?": the verdict is a hybrid of hand-written rules and a trained TF-IDF model, plus XLM-RoBERTa [FILL if used].
+If the API is down: switch to the mock tab and say so. If asked "is this real AI?": the verdict is a hybrid of hand-written rules and a trained TF-IDF Logistic Regression model (XLM-RoBERTa was not run yet).
 Do not paste a message that contains real names or numbers on screen.

@@ -1,7 +1,11 @@
-# Model card (fill the numbers after Phase 4)
-- **Task:** Roman Urdu / English SMS and WhatsApp text -> scam / suspicious / safe + 0-100 risk.
-- **Engine:** rule features (`rules.py`) + TF-IDF logistic regression/NB/SVM (`train.py`), optional XLM-RoBERTa (`finetune_xlmr.py`). Hybrid weights and thresholds are tuned on validation only.
-- **Status:** NO trained model yet. The API runs in rules-only mode until `models/fast.joblib` exists.
-- **Results:** run `python -m src.scamshield.experiments` once after the test set is frozen, paste `reports/experiments.json` here.
-- **Known limits:** small, templated Zenodo data; volunteer-written form messages; Urdu script not used as model input; rules are hand-written and tuned on a few dozen examples, so they will miss new scam styles; scammers can reword. Not a guarantee of safety.
-- **Out of scope:** inbox access, blocking, voice or image scams.
+# Model card (version 2)
+- **Task:** Roman Urdu / English message -> `scam` / `suspicious` / `safe` + `0-100` risk score.
+- **Engine:** hand-written rules + TF-IDF logistic regression (`scikit-learn==1.10.0`). Links and phone numbers are replaced by placeholders before the model sees them. High-risk rule combinations are never shown as `safe`.
+- **Training data:** Zenodo (`628` rows, templates capped at 5), `70` settled Form 1 messages (`33` scam, `37` legit; zero respondent overlap with test), `787` **synthetic** Form 2 messages (`546` scam, `241` legit; `is_synthetic = 1`, weight `0.25`, training only).
+- **Tuning:** model weight and thresholds (`model_weight=0.8`, `sus=45`, `scam=55`) chosen from 5-fold respondent-grouped out-of-fold predictions on the `70` Form 1 training messages.
+- **Test (`70` settled volunteer-written Form 1 messages):** `27` of `37` scams flagged (`73.0%` recall, `93.1%` precision), `2` false alarms in `33` genuine (`6.1%`: `form1-0008` Yango promo, `form1-0010` SIMOSA promo).
+- **Same model without Form 2:** `27` of `37` scams flagged (`73.0%`), `2` false alarms in `33` genuine (`6.1%`). Adding synthetic Form 2 produced **zero measured change** on the 70 test messages.
+- **Previous model (`models_previous`) on the same 70 messages:** `21` of `37` scams flagged (`56.8%`), `0` false alarms in `33` genuine.
+- **Game messages (`40`):** `0` of `20` scams missed, `0` of `20` genuine messages flagged (previous model missed `3` scams, `0` false alarms).
+- **Exploratory:** Form 1 disputes and recheck labels were settled with AI assistance after earlier test results had been inspected; this is **not** an untouched blind test set.
+- **Known limits:** tiny real dataset (`140` non-unsure Form 1 rows); synthetic Form 2 is formulaic; English scams remain weak (`3` of `7` test scams flagged by `guess_language == 'english'`, including Roman-Urdu/English mixed cases); Urdu-script scams are unreliably scored (an Urdu-script OTP scam scored `13`, `safe`, and the UI only shows an advisory note); ordinary urgent messages such as `"Kal meeting abhi confirm kar dein please"` flag as `scam` (`59`); not a guarantee of safety.

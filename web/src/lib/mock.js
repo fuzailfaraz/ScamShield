@@ -61,7 +61,7 @@ export async function mockPredict(text, lang = 'rur') {
   return {
     verdict, score,
     scam_type: bad ? (TYPE.find(([c]) => flags[c])?.[1] ?? 'other') : 'none',
-    flags: bad ? Object.keys(flags).map((c) => ({ code: c, label_en: F[c][0], label_rur: F[c][1], label_ur: F[c][2] })) : [],
+    flags: Object.keys(flags).map((c) => ({ code: c, label_en: F[c][0], label_rur: F[c][1], label_ur: F[c][2] })),
     highlights: bad ? merged : [],
     advice: ADV[lang][bad ? 'bad' : 'ok'],
   }

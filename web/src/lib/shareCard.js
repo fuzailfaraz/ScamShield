@@ -1,6 +1,6 @@
 // Story-sized (1080x1920) image. It never contains the message text.
 const C = { scam: '#FF3B5C', suspicious: '#FFC247', safe: '#3DFFB0' }
-const LINES = { scam: 'Scam Alert 🚨', suspicious: 'Sus lag raha hai 👀', safe: 'Safe lag raha hai ✅' }
+const LINES = { scam: 'Scam Alert 🚨', suspicious: 'Sus lag raha hai 👀', safe: 'Koi pakki nishani nahi mili' }
 
 export async function makeShareBlob(verdict, score, scamType) {
   const c = document.createElement('canvas')

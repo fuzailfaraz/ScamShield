@@ -36,7 +36,7 @@ export default function About() {
       <div className="glass rounded-2xl p-4 text-sm text-mute">
         <h3 className="head font-semibold text-ink mb-1">{t('credits')}</h3>
         <p>Scam Shield: NLP course project by Fuzail, Ali and Ahmed.</p>
-        <p className="mt-1">Training data: Roman Urdu Phishing SMS Dataset, Ghufran Siddiq, Zenodo, DOI 10.5281/zenodo.21810885, CC BY 4.0, plus volunteer messages.</p>
+        <p className="mt-1">Training data: Roman Urdu Phishing SMS Dataset, Ghufran Siddiq, Zenodo, DOI 10.5281/zenodo.21810885, CC BY 4.0, plus volunteer-written and synthetic messages.</p>
       </div>
     </section>
   )

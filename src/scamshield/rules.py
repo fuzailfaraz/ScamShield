@@ -89,7 +89,10 @@ def analyze(text: str) -> dict:
     flags: dict = {}
 
     def add(code, a, b):
-        flags.setdefault(code, []).append((idx[a], idx[b - 1] + 1))
+        end = idx[b - 1] + 1
+        while end < len(text) and text[end].isalpha() and text[end].lower() == text[end - 1].lower():
+            end += 1  # view() drops doubled letters: highlight "call", not "cal"
+        flags.setdefault(code, []).append((idx[a], end))
 
     for code, pat in SIMPLE.items():
         for m in pat.finditer(v):

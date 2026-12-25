@@ -18,6 +18,7 @@ html.light body { background-image: radial-gradient(60% 40% at 10% 0%, rgba(124,
 .glass { background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .rtl { direction: rtl; font-family: "Noto Nastaliq Urdu", serif; line-height: 2.1; }
 h1,h2,h3,.head { font-family: "Space Grotesk", sans-serif; }
+.rtl h1, .rtl h2, .rtl h3, .rtl .head { font-family: "Noto Nastaliq Urdu", serif; }
 button { min-height: 44px; }
 :focus-visible { outline: 3px solid #C6FF3D; outline-offset: 2px; }
 html.light :focus-visible { outline-color: #5B3FE0; }

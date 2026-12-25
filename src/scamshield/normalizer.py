@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-from .common import URL
+from .common import PHONE, URL
 
 VARIANTS = {
     "inaam": "inam inaaam enaam enam innam", "paise": "paisay pese paisy pesay paisey paisee",
@@ -70,3 +70,9 @@ class Normalizer:
 
 
 normalize = Normalizer()
+
+
+def for_model(text: str) -> str:
+    """Model input: links and phone numbers become placeholders, so the model cannot memorise them."""
+    t = URL.sub(" <url> ", normalize(text))
+    return " ".join(PHONE.sub(" <PHONE> ", t).split())

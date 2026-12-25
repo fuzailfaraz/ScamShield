@@ -23,6 +23,9 @@ def cohen_kappa(a, b):
 
 def merge_annotations(form, sheet1, sheet2):
     s1, s2 = read_table(sheet1).fillna(""), read_table(sheet2).fillna("")
+    for s in (s1, s2):  # "Scam " and "scam" are the same label
+        for c in ("label", "scam_type", "is_hard_negative"):
+            s[c] = s[c].str.strip().str.lower()
     m = form.drop(columns=["label", "scam_type", "is_hard_negative", "annotator_1", "annotator_2"]).merge(
         s1[["id", "label", "scam_type", "is_hard_negative"]].rename(columns=lambda c: c if c == "id" else c + "_1"), on="id").merge(
         s2[["id", "label", "scam_type", "is_hard_negative"]].rename(columns=lambda c: c if c == "id" else c + "_2"), on="id")
