@@ -1,0 +1,59 @@
+.valley{--sky:#b6e6e9;--shift:0px;position:fixed;inset:0;overflow:hidden;background:#ecfaed;pointer-events:none;z-index:-1;isolation:isolate}
+.sky{position:absolute;inset:0;background:radial-gradient(ellipse at 23% 55%,#fcffe3aa,transparent 45%),linear-gradient(var(--sky),#effbec 62%,#e7f4c3)}
+.theme-game{--sky:#b2dbfa}
+.theme-learn{--sky:#ffdfa2}
+.theme-about{--sky:#a9e7cc}
+.ridge{position:absolute;width:104%;left:-2%;bottom:0;height:57%;transition:transform 1s ease-out}
+.ridge.far{opacity:.72;transform:translateX(calc(var(--shift) * -.65))}
+.ridge.near{opacity:.91;transform:translateX(var(--shift))}
+.grove{position:absolute;bottom:-2%;width:clamp(190px,23%,470px);transition:transform 1.5s ease-out}
+.west{left:-2%;transform:translateX(calc(var(--shift)*1.4))}
+.east{right:-2%;transform:translateX(calc(var(--shift)*1.4)) scaleX(-1.05)}
+.cloud,.birds{position:absolute;animation:drift 19s ease-in-out infinite alternate}
+.cloud:nth-of-type(2){animation-delay:-8s;opacity:.87}
+.cloud:nth-of-type(3){animation-delay:-15s}
+.birds{top:29%;left:6%;width:6%;opacity:.65;animation-delay:-9s}
+@keyframes drift{from{transform:translate3d(-8%,0,0)}to{transform:translate3d(13%,-7px,0)}}
+.falcon{max-width:100%;width:min(38vw,52svh,505px);aspect-ratio:5/4;position:relative;isolation:isolate;direction:ltr;margin-inline:auto;user-select:none}
+.falcon canvas{position:relative;width:100%;height:100%;opacity:0;display:block}
+.falcon[data-ready=true] canvas{opacity:1}
+.ground{position:absolute;width:50%;left:25%;bottom:.3%;height:6%;border-radius:50%;background:radial-gradient(ellipse closest-side,#184d3654,transparent);animation:ground 2.674s infinite ease-in-out}
+@keyframes ground{25%{transform:scaleX(.83);opacity:.58}75%{transform:scaleX(1.06)}}
+.greet{position:absolute;z-index:1;inset:10% 17% 9% 13%;border-radius:48%;cursor:pointer}
+@media(max-width:960px){
+  .grove{width:220px}
+  .west{left:-6%}.east{right:-6%}
+  .ridge{height:50%}
+  .birds{top:30%}
+}
+@media(max-width:820px){
+  .falcon{width:clamp(214px,31svh,320px)}
+  .ridge.far{height:68%}
+  .ridge.near{height:46%}
+  .grove{width:205px;bottom:0}
+  .west{left:-12%}.east{right:-12%}
+  .cloud{width:32%!important}
+  .cloud:nth-of-type(2){visibility:hidden}
+  .birds{top:23%;left:8%;width:11%}
+}
+@media(max-width:540px){
+  .ridge.far{height:71%;width:153%;left:-24%}
+  .ridge.near{height:48%;width:139%;left:-19%}
+  .grove{bottom:-2%;width:165px}
+  .west{left:-15%}.east{right:-15%}
+}
+@media(max-width:820px) and (max-height:740px){
+  .falcon{width:25svh}
+}
+.falcon .still{position:absolute;inset:0;width:100%;height:100%;animation:floatStill 3.5s infinite ease-in-out}
+.falcon[data-ready=true] .still{display:none}
+@keyframes floatStill{50%{transform:translateY(-2%) rotate(-2deg)}}
+@media(max-width:820px){
+  .falcon{width:clamp(185px,27svh,300px)}
+  .result .falcon{width:clamp(143px,21svh,210px)}
+  [lang=ur-Latn] .falcon,[dir=rtl] .falcon{width:clamp(160px,24svh,258px)}
+  [dir=rtl] .result .falcon,[lang=ur-Latn] .result .falcon{width:clamp(137px,19svh,195px)}
+}
+@media(max-width:820px) and (max-height:740px){
+  .falcon,[lang=ur-Latn] .falcon,[dir=rtl] .falcon{width:23svh}
+}

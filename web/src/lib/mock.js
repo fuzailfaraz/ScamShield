@@ -1,68 +1,45 @@
-// Fake responses so the whole UI works without the model. Same shape as the real API.
-import { ApiError } from './errors'
-import helplines from '../../config/helplines.json'
-
-const F = {
-  asks_otp: ['Asks for OTP, PIN or CNIC', 'OTP / PIN / CNIC maang raha hai', 'او ٹی پی، پن یا شناختی کارڈ مانگ رہا ہے'],
-  has_link: ['Has a link', 'Is mein link hai', 'اس میں لنک ہے'],
-  urgency: ['Creates urgency', 'Jaldi machwa raha hai', 'جلدی مچا رہا ہے'],
-  prize_bait: ['Prize bait', 'Inaam ka laalach', 'انعام کا لالچ'],
-  asks_money: ['Asks you to send money', 'Paise bhejne ko keh raha hai', 'پیسے بھیجنے کو کہہ رہا ہے'],
-  pretends_authority: ['Names a bank or authority', 'Bank ya sarkari idaray ka naam', 'بینک یا سرکاری ادارے کا نام'],
-  account_threat: ['Threatens to block you', 'Account band karne ki dhamki', 'اکاؤنٹ بند کرنے کی دھمکی'],
-  job_bait: ['Easy job offer', 'Ghar bethe kamai ka jhansa', 'گھر بیٹھے کمائی کا جھانسہ'],
-  parcel: ['Mentions a parcel', 'Parcel ki baat', 'پارسل کا ذکر'],
-  wrong_transfer: ["'Sent by mistake' story", "'Ghalti se paise' wali kahani", 'غلطی سے پیسے جانے کی کہانی'],
+// Illustrative UI fixtures, never a fraud assessment.
+export const examples = {
+  bank:{
+    en:'Dear customer, your bank account will be blocked today. Verify your details immediately at https://secure-bank.example/verify',
+    rur:'Aap ka bank account aaj block ho jayega. Foran tasdeeq karein https://secure-bank.example/verify',
+    ur:'آپ کا بینک اکاؤنٹ آج بلاک ہو جائے گا۔ فوری تصدیق کریں https://secure-bank.example/verify'
+  },
+  prize:{
+    en:'🎉 Congratulations! You won a prize of Rs 50,000. Send your OTP to claim your reward.',
+    rur:'🎉 Mubarak ho! Aap ne Rs 50,000 ka inaam jeeta hai. Apna OTP bhejein.',
+    ur:'🎉 مبارک ہو! آپ نے پچاس ہزار روپے کا انعام جیتا ہے۔ اپنا کوڈ بھیجیں۔'
+  },
+  otp:{
+    en:'Your OTP is 482193. It expires in 5 minutes. Never share this code with anyone.',
+    rur:'Aap ka OTP 482193 hai. Yeh 5 minute tak valid hai. Code kisi ko na dein.',
+    ur:'آپ کا تصدیقی کوڈ 482193 ہے۔ یہ پانچ منٹ تک کارآمد ہے۔ کوڈ کسی کو نہ دیں۔'
+  }
 }
-const RULES = [
-  ['asks_otp', /\b(otp|pin|cnic|password|cvv)\b/gi, .75],
-  ['has_link', /(https?:\/\/\S+|\b\S+\.(?:xyz|top|ly|site|info)\b\S*)/gi, .35],
-  ['urgency', /\b(urgent|jaldi|foran|abhi|immediately|warna|last chance)\b/gi, .2],
-  ['prize_bait', /\b(inaam|inam|lottery|lucky draw|jeeta|jeeto|prize|jackpot|bisp|benazir|free recharge)\b/gi, .55],
-  ['asks_money', /\b(fee|bhej(?:o|ein|do)?|jama|transfer|easypaisa|jazzcash|rupay|rs\.?\s?\d+)\b/gi, .4],
-  ['account_threat', /(block|band|suspend)\w*/gi, .4],
-  ['job_bait', /(ghar bethe|work from home|registration fee|online job)/gi, .5],
-  ['parcel', /\b(parcel|courier|customs|delivery)\b/gi, .2],
-  ['wrong_transfer', /(ghalti se|galti se|by mistake)/gi, .5],
+const samples=[
+  ['link',/https?:\/\/[^\s]+|www\.[^\s]+/gi,.85],
+  ['bank',/\bblock(?:ed)?\b|بلاک|اکاؤنٹ بند/gi,.6],
+  ['prize',/\b(?:prize|won|inaam|lottery)\b|انعام|قرعہ اندازی/gi,.78],
+  ['secret',/(?:send|tell|reply with) (?:your )?(?:otp|pin|code)|otp bhejein|کوڈ بھیجیں/gi,1],
+  ['urgency',/\b(?:immediately|urgent|foran|act now)\b|فوری/gi,.45]
 ]
-const NEGATION = /(never share|do not share|kisi ko (?:na|mat)|na (?:batayein|dein)|mat (?:do|batao))/i
-const ADV = {
-  en: { bad: ['Do not click links or call numbers in the message.', 'Never share an OTP, PIN or CNIC.', `Report to PTA: send '<sender number> <message>' to ${helplines.pta_sms.short_code}.`, `Money lost? Call your bank and NCCIA on ${helplines.nccia.helpline}.`], ok: ['No strong warning signs found, but this is not a guarantee.', 'Never share your OTP or PIN.'] },
-  rur: { bad: ['Link pe click ya number pe call mat karo.', 'OTP, PIN ya CNIC kisi ko mat do.', `PTA ko report karo: '<sender number> <message>' ${helplines.pta_sms.short_code} pe bhejo.`, `Paise chale gaye? Bank aur NCCIA ${helplines.nccia.helpline} pe call karo.`], ok: ['Koi bara red flag nahi mila, lekin ye guarantee nahi.', 'OTP phir bhi kisi ko mat do.'] },
-  ur: { bad: ['لنک پر کلک یا نمبر پر کال نہ کریں۔', 'او ٹی پی، پن یا شناختی کارڈ کسی کو نہ دیں۔', `پی ٹی اے کو رپورٹ کریں: بھیجنے والے کا نمبر اور پیغام ${helplines.pta_sms.short_code} پر بھیجیں۔`, `رقم ضائع ہو گئی؟ بینک اور این سی سی آئی اے ${helplines.nccia.helpline} پر کال کریں۔`], ok: ['کوئی بڑی علامت نہیں ملی، یہ ضمانت نہیں۔', 'او ٹی پی کسی کو نہ دیں۔'] },
-}
-const TYPE = [['wrong_transfer', 'wrong_transfer'], ['parcel', 'parcel_fee'], ['job_bait', 'fake_job'], ['prize_bait', 'prize'], ['account_threat', 'account_block'], ['asks_otp', 'otp_theft']]
-
-export async function mockPredict(text, lang = 'rur') {
-  await new Promise((r) => setTimeout(r, 500))
-  if (/^\s*(error|server)\s*$/i.test(text)) throw new ApiError('server') // lets you test the error state
-  if (/^\s*(slow|timeout)\s*$/i.test(text)) throw new ApiError('timeout')
-  const flags = {}
-  const spans = []
-  const negated = NEGATION.test(text)
-  for (const [code, re, w] of RULES) {
-    for (const m of text.matchAll(re)) {
-      if (code === 'asks_otp' && negated) continue
-      flags[code] = w
-      spans.push({ start: m.index, end: m.index + m[0].length, weight: w })
+export function preview(text) {
+  const highlights=[]
+  for(const [code,pattern,weight] of samples) {
+    for(const match of text.matchAll(pattern)){
+      highlights.push({start:match.index,end:match.index+match[0].length,weight,code})
     }
   }
-  let keep = 1
-  Object.values(flags).forEach((w) => (keep *= 1 - w))
-  const score = Math.round((1 - keep) * 100)
-  const verdict = score >= 70 ? 'scam' : score >= 35 ? 'suspicious' : 'safe'
-  spans.sort((a, b) => a.start - b.start)
-  const merged = []
-  for (const s of spans) {
-    const last = merged[merged.length - 1]
-    if (last && s.start < last.end) { last.end = Math.max(last.end, s.end); last.weight = Math.max(last.weight, s.weight) } else merged.push({ ...s })
-  }
-  const bad = verdict !== 'safe'
-  return {
-    verdict, score,
-    scam_type: bad ? (TYPE.find(([c]) => flags[c])?.[1] ?? 'other') : 'none',
-    flags: Object.keys(flags).map((c) => ({ code: c, label_en: F[c][0], label_rur: F[c][1], label_ur: F[c][2] })),
-    highlights: bad ? merged : [],
-    advice: ADV[lang][bad ? 'bad' : 'ok'],
-  }
+  highlights.sort((a,b)=>a.start-b.start||b.end-a.end)
+  let cursor=0
+  const spans=highlights.filter(({start,end})=>{
+    if(start<cursor)return false
+    cursor=end
+    return true
+  })
+  const flags=[...new Set(spans.map(h=>h.code))]
+  const scam=flags.includes('secret')||flags.length>1
+  const safe=!flags.length && Object.values(examples.otp).includes(text)
+  return {text,flags,highlights:spans,verdict:scam?'scam':safe?'safe':'suspicious',score:scam?94:safe?8:flags.length?62:50}
 }
+export const mockPredict = (text) => new Promise((r) => setTimeout(() => r(preview(text)), 450))

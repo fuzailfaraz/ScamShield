@@ -1,14 +1,7 @@
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
-  theme: {
-    extend: {
-      colors: {
-        bg: 'var(--bg)', ink: 'var(--ink)', mute: 'var(--mute)', card: 'var(--card)', line: 'var(--line)',
-        violet: '#7C5CFF', lime: '#C6FF3D', scam: '#FF3B5C', sus: '#FFC247', safe: '#3DFFB0',
-      },
-      fontFamily: { head: ['"Space Grotesk"', 'sans-serif'], body: ['Inter', 'sans-serif'], ur: ['"Noto Nastaliq Urdu"', 'serif'] },
-      borderRadius: { xl2: '24px', xl3: '28px' },
-    },
-  },
-  plugins: [],
+  content:['./index.html','./src/**/*.{js,jsx}'],
+  theme:{extend:{
+    colors:{ink:'#101f21',pine:'#07594f',paper:'#F6F5F0',safe:'#0F9D68',suspicious:'#D97706',scam:'#DC2626'},
+    fontFamily:{sans:['Inter','sans-serif'],display:['Space Grotesk','Inter','sans-serif'],urdu:['Noto Nastaliq Urdu','Inter','sans-serif']}
+  }}
 }
